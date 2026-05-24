@@ -35,6 +35,7 @@ class TreeViewCustom extends StatefulWidget {
 class _TreeViewCustomState extends State<TreeViewCustom> {
   late TreeNode _filteredRoot;
   final TextEditingController _searchController = TextEditingController();
+  final Map<String, ExpansibleController> _controllers = {};
 
   @override
   void initState() {
@@ -100,7 +101,7 @@ class _TreeViewCustomState extends State<TreeViewCustom> {
   }
 
   Widget _buildNode(TreeNode node, {bool initiallyExpanded = false, bool isRoot = false, required BuildContext context, bool isLastChild = false}) {
-    final controller = ExpansibleController();
+    final controller = _controllers.putIfAbsent(node.key, () => ExpansibleController());
     widget.controller?.registerController(node, controller);
     final showDivider = widget.divider != null && !isLastChild;
 
